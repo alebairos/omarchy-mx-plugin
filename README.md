@@ -203,6 +203,22 @@ All three are optional; omit them and the defaults apply.
   plugin's own transport, restart Solaar before suspecting the rules:
   contention can make its feature-table read for the keyboard fail, and with
   no feature table `Feature: BACKLIGHT2` silently never matches.
+- **The widget can vanish from the bar when `shell.json` is rewritten.**
+  The bar layout and the enabled-plugin state both live in
+  `~/.config/omarchy/shell.json`, not in the plugin folder. Anything that
+  regenerates that file — `omarchy refresh shell`, or (as seen once, the day
+  after the 4.0 update) something that left no backup — can drop a
+  third-party widget while leaving its files installed. `omarchy plugin list`
+  then shows it as `disabled`. Nothing needs reinstalling:
+
+  ```bash
+  omarchy plugin enable alebairos.mx-quick-control --section right
+  ```
+
+  If the backlight also looks dead at that point, check the level before
+  suspecting the device: F4 still dims the keyboard in firmware while the
+  widget is missing, so it is easy to arrive at level 0 without noticing.
+  F5, or the panel's slider, brings it back.
 - **Effects are only exposed for keyboards that report them.** The list
   comes from the device's own capability bitmap, so a keyboard that
   advertises no effects simply gets no effect row.
